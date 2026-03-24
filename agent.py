@@ -14,6 +14,7 @@ Docs:             https://docs.livekit.io/telephony/features/transfers/cold/
 Wavix pattern:    sip:+<E.164>@<country>.wavix.net
 """
 
+import asyncio
 import json
 import logging
 import os
@@ -189,7 +190,7 @@ async def entrypoint(ctx: agents.JobContext):
         llm=openai.LLM(model="gpt-4o-mini"),
         tts=openai.TTS(model="tts-1", voice="alloy"),
         vad=silero.VAD.load(),
-        tools=tools.all_tools,
+        tools=tools.flatten(),
     )
 
     await session.start(
