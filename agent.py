@@ -1,6 +1,6 @@
 """
-01 - Call Transfer Agent
-========================
+Call Transfer Agent
+===================
 Demonstrates SIP cold-transfer (SIP REFER) via Vobiz.
 
 Flow:
