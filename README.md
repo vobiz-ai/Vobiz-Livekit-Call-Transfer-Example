@@ -1,4 +1,4 @@
-# 01 — Call Transfer Agent
+# Vobiz + LiveKit — Call Transfer Agent (SIP REFER)
 
 Demonstrates **SIP cold-transfer (SIP REFER)** using LiveKit Agents + Vobiz SIP trunk.
 
@@ -106,7 +106,7 @@ When the agent picks up, say:
 - **"Transfer me to sales"**
 - **"Connect me to billing"**
 - **"Can I speak to support please"**
-- **"Transfer to +918939894913"** (raw number also works)
+- **"Transfer to +15550003333"** (raw number also works)
 
 ---
 
@@ -134,7 +134,7 @@ async def transfer_call(self, destination: str = "support") -> str:
 ```
 "sales"          →  TRANSFER_SALES env var  →  sip:+15550001111@xxxx.sip.vobiz.ai
 "billing"        →  TRANSFER_BILLING        →  sip:+15550002222@xxxx.sip.vobiz.ai
-"+918939894913"  →  raw number              →  sip:+918939894913@xxxx.sip.vobiz.ai
+"+15550003333"  →  raw number              →  sip:+15550003333@xxxx.sip.vobiz.ai
 ```
 
 ---
@@ -179,3 +179,22 @@ INFO  Initiating transfer to billing → sip:+15550002222@xxxx.sip.vobiz.ai
 - [LiveKit SIP Transfers](https://docs.livekit.io/telephony/features/transfers/cold/)
 - [TransferSIPParticipantRequest](https://docs.livekit.io/reference/python/livekit/api/)
 - [Vobiz SIP setup](https://vobiz.ai/docs)
+
+---
+
+## Built by Team Vobiz
+
+[Vobiz](https://vobiz.ai) is a programmable voice & SIP-trunking platform for
+voice APIs, SIP trunking, and AI voice agents. This repository is built and
+maintained by the Vobiz team.
+
+**Maintainer:** Piyush Sahoo — [piyush@vobiz.ai](mailto:piyush@vobiz.ai) · [LinkedIn](https://www.linkedin.com/in/piyush-s713/)
+
+Questions, or want to talk through an integration? Open an issue on this repo,
+or reach out directly at [piyush@vobiz.ai](mailto:piyush@vobiz.ai).
+
+**Useful links:** [Docs](https://docs.vobiz.ai) · [API reference](https://docs.vobiz.ai/api-reference) · [Sign up](https://vobiz.ai)
+
+## License
+
+[MIT](./LICENSE) © Vobiz
