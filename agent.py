@@ -11,7 +11,7 @@ Flow:
 
 Key LiveKit API:  api.TransferSIPParticipantRequest
 Docs:             https://docs.livekit.io/telephony/features/transfers/cold/
-Wavix pattern:    sip:+<E.164>@<country>.wavix.net
+Vobiz pattern:    sip:+<E.164>@<VOBIZ_SIP_DOMAIN>
 """
 
 import asyncio
@@ -50,9 +50,7 @@ def _resolve_transfer_uri(destination: str) -> str:
     Accept a department name (sales/billing/support) or a raw E.164 number
     and return a fully-qualified SIP URI for Vobiz.
 
-    Format expected by Vobiz / Wavix:
-        sip:+19495550100@us.wavix.net
-    or any configured SIP domain:
+    Format expected by Vobiz:
         sip:+19495550100@<VOBIZ_SIP_DOMAIN>
     """
     # Resolve department alias
@@ -67,7 +65,7 @@ def _resolve_transfer_uri(destination: str) -> str:
     if SIP_DOMAIN:
         return f"sip:{clean}@{SIP_DOMAIN}"
 
-    # Fallback: tel URI (works for Twilio-style trunks)
+    # Fallback: tel URI (for trunks that accept tel: URIs)
     return f"tel:{clean}"
 
 
