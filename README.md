@@ -155,5 +155,3 @@ await self._ctx.api.sip.transfer_sip_participant(
 ## License
 
 [MIT](./LICENSE) © Vobiz
-
-**Maintainer:** Piyush Sahoo · [LinkedIn](https://www.linkedin.com/in/piyush-s713/)
